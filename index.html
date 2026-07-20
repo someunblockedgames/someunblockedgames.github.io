@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unblocked game list</title>
+</head>
+<body>
+
+<h2>The UNBLOCKED Game list!</h2>
+
+<label>Username:</label>
+<input id="username" type="text">
+
+<br><br>
+
+<label>Password:</label>
+<input id="password" type="password">
+
+<br><br>
+
+<button onclick="login()">Login</button>
+
+<p id="message"></p>
+
+<script>
+const users = {
+    "Keith": "04139545",
+};
+
+const bannedUsers = ["BanPlaceholder"];
+const treehousePassword = "placeholder";
+
+async function sha256(text) {
+    const data = new TextEncoder().encode(text);
+    const hash = await crypto.subtle.digest("SHA-256", data);
+
+    return [...new Uint8Array(hash)]
+        .map(b => b.toString(16).padStart(2, "0"))
+        .join("");
+}
+
+async function login() {
+    const username = document.getElementById("username").value;
+    const password = document.getElementById("password").value;
+    const message = document.getElementById("message");
+
+    if (bannedUsers.includes(username)) {
+        message.innerHTML = "Sorry, you are banned from the system.";
+        return;
+    }
+
+    if (!(username in users)) {
+        message.innerHTML = "Username not found.";
+        return;
+    }
+
+    const correctPassword = users[username];
+
+    if (password === correctPassword) {
+        message.innerHTML = 
+            `Hello ${username}!<br><br>
+             The treehouse password is: <b>${treehousePassword}</b>`;
+    } else {
+        message.innerHTML = "Incorrect password.";
+    }
+}
+</script>
+
+</body>
+
+</body>
+</html>
