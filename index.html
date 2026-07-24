@@ -3,11 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Unblocked game list</title>
+    <title>Unblocked Game List</title>
 </head>
 <body>
 
-<h2>The UNBLOCKED Game list!</h2>
+<h2>The UNBLOCKED Game List!</h2>
 
 <label>Username:</label>
 <input id="username" type="text">
@@ -24,8 +24,9 @@
 <p id="message"></p>
 
 <script>
+// Replace the placeholder hash with your real SHA-256 hash.
 const users = {
-    "Keith": "04139545",
+    "Keith": "PASTE_SHA256_HASH_HERE"
 };
 
 const bannedUsers = ["BanPlaceholder"];
@@ -40,7 +41,7 @@ async function sha256(text) {
 }
 
 async function login() {
-    const username = document.getElementById("username").value;
+    const username = document.getElementById("username").value.trim();
     const password = document.getElementById("password").value;
     const message = document.getElementById("message");
 
@@ -54,43 +55,53 @@ async function login() {
         return;
     }
 
-    const correctPassword = users[username];
+    const enteredHash = await sha256(password);
+    const correctHash = users[username];
 
-    if (password === correctPassword) {
-        message.innerHTML = '
-            `Hello ${username}!<br><br>
-             UNBLOCKED GAME LIST:<br><br>
-             WEBSITE: escaperoadx.github.io - Escape road<br><br>
-             WEBSITE: ovoclassic-pro.github.io - OVO + a lot others<br><br>
-             WEBSITE: CalcSolver - Turn on code mode then put in 0000<br><br>
-             WEBSITE: Cloudmoon - Cloud gaming for free<br><br>
-             WEBSITE: SHSGAMES - CROWNED FOR MOST GAMES👑<br><br>
-             WEBSITE: BallBang - lots of games<br><br>
-             WEBSITE: ubg6969 - more games<br><br>
-             WEBSITE: Startmyeducation - password funni<br><br>
-             WEBSITE: Nebula Portal - more games<br><br>
-             WEBSITE: Tyrone's Unblocked Games - good game portal<br><br>
-             WEBSITE: The Pizza Edition Unblocked - similar to ovoclasic-pro<br><br>
-             WEBSITE: LotsOGames - Lots of games lol<br><br>
-             WEBSITE: unblocked games 76 - unblocked gamers<br><br>
-             WEBSITE: MOVIESS - movies and stuff<br><br>
-             WEBSITE: It's not a game - more unblocked<br><br>
-             WEBSITE: nettleweb - only flash games work, also GOOD CHAT!<br><br>
-             WEBSITE: Nblocked Games - games<br><br>
-             WEBSITE: Unblocked Games - some good unblocked games<br><br>
-             WEBSITE: Unblocked Games 21 - wow, a very good collection<br><br>
-             WEBSITE: SimpleGime - REALLY GOOD CHECK IT OUT<br><br>
-             WEBSITE: Jet Yeh's - im gonna stop making these captions unless theres something important<br><br>
-             WEBSITE: WIP<br><br>
-             WEBSITE: Hypackel<br><br>
-             WEBSITE: 3kho<br><br>
-             WEBSITE: OvO Games online - kinda like OvOclassic-pro<br><br>
-             WEBSITE: Five Nights at Freddys Unblocked - ovo classic ui<br><br>
-             WEBSITE: minecraft unblocked - BEST EAGLERCRAFT HUB WOULD RECOMMEND<br><br>
-             `;
+    if (enteredHash === correctHash) {
+        message.innerHTML = `
+        <h3>Hello ${username}!</h3>
+
+        <b>UNBLOCKED GAME LIST:</b><br><br>
+
+        WEBSITE: escaperoadx.github.io - Escape Road<br><br>
+        WEBSITE: ovoclassic-pro.github.io - OvO + a lot of others<br><br>
+        WEBSITE: CalcSolver - Turn on Code Mode then enter 0000<br><br>
+        WEBSITE: Cloudmoon - Free cloud gaming<br><br>
+        WEBSITE: SHSGAMES - 👑 CROWNED FOR MOST GAMES<br><br>
+        WEBSITE: BallBang - Lots of games<br><br>
+        WEBSITE: ubg6969 - More games<br><br>
+        WEBSITE: Startmyeducation - password funni<br><br>
+        WEBSITE: Nebula Portal - More games<br><br>
+        WEBSITE: Tyrone's Unblocked Games - Good game portal<br><br>
+        WEBSITE: The Pizza Edition Unblocked - Similar to OvOclassic-pro<br><br>
+        WEBSITE: LotsOGames - Lots of games lol<br><br>
+        WEBSITE: Unblocked Games 76 - Good collection<br><br>
+        WEBSITE: MOVIESS - Movies and stuff<br><br>
+        WEBSITE: It's Not a Game - More unblocked games<br><br>
+        WEBSITE: nettleweb - Flash games and chat<br><br>
+        WEBSITE: Nblocked Games<br><br>
+        WEBSITE: Unblocked Games<br><br>
+        WEBSITE: Unblocked Games 21<br><br>
+        WEBSITE: SimpleGime - Really good<br><br>
+        WEBSITE: Jet Yeh's<br><br>
+        WEBSITE: WIP<br><br>
+        WEBSITE: Hypackel<br><br>
+        WEBSITE: 3kho<br><br>
+        WEBSITE: OvO Games Online<br><br>
+        WEBSITE: Five Nights at Freddy's Unblocked<br><br>
+        WEBSITE: Minecraft Unblocked - Great Eaglercraft hub<br><br>
+        `;
     } else {
         message.innerHTML = "Incorrect password.";
     }
+}
+
+// Helper function to generate a SHA-256 hash.
+// Open your browser console and run:
+// generateHash("yourPassword");
+async function generateHash(password) {
+    console.log(await sha256(password));
 }
 </script>
 
